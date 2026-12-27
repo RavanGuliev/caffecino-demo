@@ -12,6 +12,7 @@ import Products from "./pages/Products";
 import Settings from "./pages/Settings";
 import Lucky from "./pages/Lucky";
 import Users from "./pages/Users";
+import Trash from "./pages/Trash";
 
 function RequireAuth({ children }) {
   const { user, ready } = useAuth();
@@ -35,7 +36,7 @@ function useNoIndex() {
     meta.content = "noindex, nofollow";
     document.head.appendChild(meta);
     const prevTitle = document.title;
-    document.title = "Admin — Caffècino";
+    document.title = "Admin — Caffecino";
     return () => {
       meta.remove();
       document.title = prevTitle;
@@ -58,6 +59,7 @@ export default function AdminApp() {
             <Route path="lucky" element={<Lucky />} />
             <Route path="settings" element={<Settings />} />
             <Route path="users" element={<Users />} />
+            <Route path="trash" element={<Trash />} />
             <Route path="*" element={<Navigate to="/admin" replace />} />
           </Route>
         </Routes>

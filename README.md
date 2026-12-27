@@ -1,4 +1,4 @@
-# Caffècino — Front (React + Vite)
+# Caffecino — Front (React + Vite)
 
 Kafe üçün elektron menyu saytı və admin panel. Backend: `../caffecino-backend` (Laravel 12 API).
 

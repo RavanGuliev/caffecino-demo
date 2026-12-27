@@ -9,7 +9,8 @@
     "users": "Users",
     "view_site": "View site",
     "logout": "Log out",
-    "lucky": "Lucky coffees"
+    "lucky": "Lucky coffees",
+    "trash": "Trash"
   },
   "login": {
     "title": "Welcome back",
@@ -38,9 +39,9 @@
     "slug": "Slug (URL)",
     "slug_hint": "Leave empty to generate automatically",
     "saved": "Saved",
-    "deleted": "Deleted",
+    "deleted": "Moved to Trash",
     "confirm_title": "Are you sure?",
-    "confirm_delete": "\"{{name}}\" will be deleted. This cannot be undone.",
+    "confirm_delete": "\"{{name}}\" will be moved to Trash. You can restore it from there.",
     "empty": "Nothing here yet",
     "no_results": "No results",
     "loading": "Loading...",
@@ -76,7 +77,8 @@
     "new_product": "New product",
     "new_category": "New category",
     "edit_settings": "Cafe info",
-    "lucky_offers": "Active lucky coffees"
+    "lucky_offers": "Active lucky coffees",
+    "trash": "In Trash"
   },
   "categories": {
     "title": "Categories",
@@ -84,7 +86,7 @@
     "new": "New category",
     "edit": "Edit category",
     "subtitle_field": "Subtitle",
-    "confirm_delete_with_products": "\"{{name}}\" and its {{count}} products will be permanently deleted. To keep the products, move them to another section first or just hide this one."
+    "confirm_delete_with_products": "\"{{name}}\" and its {{count}} products will be moved to Trash. You can restore them all together from there."
   },
   "sections": {
     "title": "Sections",
@@ -137,7 +139,13 @@
     "hero_text": "Banner text",
     "footer_text": "Footer text",
     "hero_image": "Banner image",
-    "email": "Corporate email"
+    "email": "Corporate email",
+    "brand": "Brand",
+    "brand_hint": "If removed, the default Caffecino logo is shown.",
+    "logo": "Site logo",
+    "logo_hint": "Square PNG/JPG/WEBP, at least 192×192 · max 2 MB",
+    "favicon": "Favicon (browser tab icon)",
+    "favicon_hint": "Square PNG or ICO (e.g. 64×64) · max 1 MB"
   },
   "users": {
     "title": "Users",
@@ -149,7 +157,8 @@
     "password": "Password",
     "password_hint": "Leave empty to keep current password",
     "you": "You",
-    "created": "Created"
+    "created": "Created",
+    "confirm_delete": "The admin account \"{{name}}\" will be permanently deleted."
   },
   "errors": {
     "network": "Could not reach the server. Is the backend running?",
@@ -178,6 +187,33 @@
     "preview": "Preview on site",
     "expired": "Expired",
     "scheduled": "Scheduled",
-    "chance": "Chance"
+    "chance": "Chance",
+    "feature": "Lucky coffee on the site",
+    "feature_on": "On — visitors are shown an offer",
+    "feature_off": "Off — lucky coffee is hidden on the site"
+  },
+  "trash": {
+    "title": "Trash",
+    "subtitle": "Deleted items are kept here — restore them or delete permanently.",
+    "empty": "Trash is empty",
+    "empty_all": "Empty trash",
+    "restore": "Restore",
+    "restored": "Restored",
+    "force_delete": "Delete permanently",
+    "force_deleted": "Permanently deleted",
+    "confirm_force": "\"{{name}}\" will be permanently deleted. This cannot be undone.",
+    "confirm_force_children": "\"{{name}}\" and its {{count}} products will be permanently deleted. This cannot be undone.",
+    "confirm_empty": "All {{count}} items in Trash will be permanently deleted. This cannot be undone.",
+    "with_children": "with {{count}} products",
+    "in": "in {{name}}",
+    "deleted_ago": "Deleted {{time}}",
+    "categories": "Categories",
+    "sections": "Sections",
+    "products": "Products",
+    "lucky": "Lucky coffees",
+    "just_now": "just now",
+    "min_ago": "{{count}} min ago",
+    "hour_ago": "{{count}} h ago",
+    "day_ago": "{{count}} days ago"
   }
 }

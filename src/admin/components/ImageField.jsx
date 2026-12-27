@@ -4,7 +4,7 @@ import { FiImage, FiTrash2, FiUpload } from "react-icons/fi";
 import { Field, Input } from "./ui";
 
 // value: { file, url, remove, current } — current = mövcud şəklin linki
-export default function ImageField({ label, current, value, onChange, error }) {
+export default function ImageField({ label, current, value, onChange, error, accept = "image/jpeg,image/png,image/webp", hint, contain = false }) {
   const { t } = useTranslation("admin");
   const inputRef = useRef(null);
   const [preview, setPreview] = useState(null);
@@ -23,7 +23,7 @@ export default function ImageField({ label, current, value, onChange, error }) {
       <div className="flex gap-4 items-start">
         <div className="relative h-28 w-28 shrink-0 rounded-2xl bg-sand/60 ring-1 ring-sand overflow-hidden grid place-items-center">
           {shown ? (
-            <img src={shown} alt="" className="h-full w-full object-cover" />
+            <img src={shown} alt="" className={`h-full w-full ${contain ? "object-contain p-3" : "object-cover"}`} />
           ) : (
             <FiImage className="text-brand-950/25" size={28} />
           )}
@@ -50,7 +50,7 @@ export default function ImageField({ label, current, value, onChange, error }) {
           <input
             ref={inputRef}
             type="file"
-            accept="image/jpeg,image/png,image/webp"
+            accept={accept}
             className="hidden"
             onChange={(e) => {
               const file = e.target.files?.[0];
@@ -64,7 +64,7 @@ export default function ImageField({ label, current, value, onChange, error }) {
             placeholder={`https://… (${t("common.or_url")})`}
             className="text-xs"
           />
-          <p className="text-[11px] text-brand-950/45">{t("common.image_hint")}</p>
+          <p className="text-[11px] text-brand-950/45">{hint || t("common.image_hint")}</p>
         </div>
       </div>
     </Field>

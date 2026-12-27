@@ -9,7 +9,8 @@
     "users": "İstifadəçilər",
     "view_site": "Sayta bax",
     "logout": "Çıxış",
-    "lucky": "Şans kofeləri"
+    "lucky": "Şans kofeləri",
+    "trash": "Səbət"
   },
   "login": {
     "title": "Xoş gəldiniz",
@@ -38,9 +39,9 @@
     "slug": "Slug (URL)",
     "slug_hint": "Boş qoysanız avtomatik yaranacaq",
     "saved": "Yadda saxlanıldı",
-    "deleted": "Silindi",
+    "deleted": "Səbətə göndərildi",
     "confirm_title": "Əminsiniz?",
-    "confirm_delete": "\"{{name}}\" silinəcək. Bu əməliyyat geri qaytarıla bilməz.",
+    "confirm_delete": "\"{{name}}\" Səbətə göndəriləcək. İstəsəniz, oradan bərpa edə bilərsiniz.",
     "empty": "Hələ heç nə yoxdur",
     "no_results": "Heç nə tapılmadı",
     "loading": "Yüklənir...",
@@ -76,7 +77,8 @@
     "new_product": "Yeni məhsul",
     "new_category": "Yeni kateqoriya",
     "edit_settings": "Kafe məlumatları",
-    "lucky_offers": "Aktiv şans kofeləri"
+    "lucky_offers": "Aktiv şans kofeləri",
+    "trash": "Səbətdə"
   },
   "categories": {
     "title": "Kateqoriyalar",
@@ -84,7 +86,7 @@
     "new": "Yeni kateqoriya",
     "edit": "Kateqoriyanı redaktə et",
     "subtitle_field": "Alt başlıq",
-    "confirm_delete_with_products": "\"{{name}}\" və içindəki {{count}} məhsul birdəfəlik silinəcək. Məhsulları saxlamaq istəyirsinizsə, əvvəlcə onları başqa bölməyə keçirin və ya sadəcə gizlədin."
+    "confirm_delete_with_products": "\"{{name}}\" və içindəki {{count}} məhsul Səbətə göndəriləcək. Oradan hamısını birlikdə bərpa edə bilərsiniz."
   },
   "sections": {
     "title": "Bölmələr",
@@ -137,7 +139,13 @@
     "hero_text": "Banner mətni",
     "footer_text": "Footer mətni",
     "hero_image": "Banner şəkli",
-    "email": "Korporativ e-poçt"
+    "email": "Korporativ e-poçt",
+    "brand": "Brend",
+    "brand_hint": "Silsəniz, standart Caffecino loqosu göstəriləcək.",
+    "logo": "Saytın loqosu",
+    "logo_hint": "Kvadrat PNG/JPG/WEBP, ən azı 192×192 · maks. 2 MB",
+    "favicon": "Favikon (brauzer tabındakı ikon)",
+    "favicon_hint": "Kvadrat PNG və ya ICO (məs. 64×64) · maks. 1 MB"
   },
   "users": {
     "title": "İstifadəçilər",
@@ -149,7 +157,8 @@
     "password": "Şifrə",
     "password_hint": "Dəyişmək istəmirsinizsə boş qoyun",
     "you": "Siz",
-    "created": "Yaradılıb"
+    "created": "Yaradılıb",
+    "confirm_delete": "\"{{name}}\" admin hesabı birdəfəlik silinəcək."
   },
   "errors": {
     "network": "Serverə qoşulmaq mümkün olmadı. Backend işləyirmi?",
@@ -178,6 +187,33 @@
     "preview": "Saytda yoxla",
     "expired": "Bitib",
     "scheduled": "Planlaşdırılıb",
-    "chance": "Şans"
+    "chance": "Şans",
+    "feature": "Şans kofesi saytda",
+    "feature_on": "Açıqdır — sayta girən müştərilərə təklif göstərilir",
+    "feature_off": "Bağlıdır — saytda şans kofesi görünmür"
+  },
+  "trash": {
+    "title": "Səbət",
+    "subtitle": "Silinmiş yazılar burada saxlanılır — bərpa edə və ya birdəfəlik silə bilərsiniz.",
+    "empty": "Səbət boşdur",
+    "empty_all": "Səbəti boşalt",
+    "restore": "Bərpa et",
+    "restored": "Bərpa edildi",
+    "force_delete": "Birdəfəlik sil",
+    "force_deleted": "Birdəfəlik silindi",
+    "confirm_force": "\"{{name}}\" birdəfəlik silinəcək. Bu əməliyyat geri qaytarıla bilməz.",
+    "confirm_force_children": "\"{{name}}\" və içindəki {{count}} məhsul birdəfəlik silinəcək. Bu əməliyyat geri qaytarıla bilməz.",
+    "confirm_empty": "Səbətdəki bütün yazılar ({{count}}) birdəfəlik silinəcək. Bu əməliyyat geri qaytarıla bilməz.",
+    "with_children": "+{{count}} məhsul ilə",
+    "in": "{{name}} daxilində",
+    "deleted_ago": "Silinib: {{time}}",
+    "categories": "Kateqoriyalar",
+    "sections": "Bölmələr",
+    "products": "Məhsullar",
+    "lucky": "Şans kofeləri",
+    "just_now": "indicə",
+    "min_ago": "{{count}} dəq əvvəl",
+    "hour_ago": "{{count}} saat əvvəl",
+    "day_ago": "{{count}} gün əvvəl"
   }
 }

@@ -1,7 +1,13 @@
 import { categories, productsByCategory, allProducts, cafeInfo, HERO_IMAGE } from "../data/mockData";
 
 // Laravel backend (caffecino-backend). .env-də VITE_API_URL ilə dəyişdirilir.
-const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
+// Boş qalsa: lokalda localhost:8000, hostinqdə avtomatik api.<domen> (məs. caffecino.az → api.caffecino.az)
+export const API_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV
+    ? "http://localhost:8000/api"
+    : `${window.location.protocol}//api.${window.location.hostname.replace(/^www\./, "")}/api`);
+const BASE_URL = API_URL;
 
 // Demo rejimi: backend olmadan src/data/mockData.js istifadə olunur (.env: VITE_USE_MOCK=true)
 const USE_MOCK = import.meta.env.VITE_USE_MOCK === "true";

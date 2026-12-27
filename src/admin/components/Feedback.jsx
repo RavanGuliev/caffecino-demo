@@ -47,7 +47,7 @@ export function FeedbackProvider({ children }) {
         footer={
           <>
             <Button variant="secondary" onClick={() => setConfirmState(null)} disabled={busy}>{t("common.cancel")}</Button>
-            <Button variant="danger" onClick={runConfirm} loading={busy}>{t("common.delete")}</Button>
+            <Button variant="danger" onClick={runConfirm} loading={busy}>{confirmState?.confirmLabel || t("common.delete")}</Button>
           </>
         }
       >

@@ -141,7 +141,7 @@ export default function Game() {
         {screen === "start" && (
           <div className={overlay}>
             <span className="rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-200 ring-1 ring-white/15">
-              Caffècino Arcade
+              Caffecino Arcade
             </span>
             <h1 className="mt-4 font-display text-[34px] font-bold leading-tight">{t("game_title")}</h1>
             <p className="mt-2 text-sm text-white/65 max-w-xs">{t("game_sub")}</p>

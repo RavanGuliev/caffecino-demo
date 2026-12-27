@@ -41,12 +41,11 @@ function Footer() {
         </div>
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-2 justify-between text-xs text-brand-100/40">
           <p>
-            © {new Date().getFullYear()} Caffècino. {t("rights")}.
+            © {new Date().getFullYear()} Caffecino. {t("rights")}.
             <button onClick={reopenConsent} className="ml-3 underline underline-offset-2 hover:text-brand-100/80">
               {t("cookie_settings")}
             </button>
           </p>
-          <p className="tracking-[0.3em]">THE ART OF COFFEE</p>
         </div>
       </div>
     </footer>

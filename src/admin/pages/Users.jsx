@@ -72,11 +72,11 @@ export default function Users() {
 
   const remove = (u) =>
     confirm({
-      message: t("common.confirm_delete", { name: u.name }),
+      message: t("users.confirm_delete", { name: u.name }),
       onConfirm: async () => {
         await adminApi.users.remove(u.id);
         setItems((list) => list.filter((x) => x.id !== u.id));
-        toast(t("common.deleted"));
+        toast(t("trash.force_deleted"));
       },
     });
 

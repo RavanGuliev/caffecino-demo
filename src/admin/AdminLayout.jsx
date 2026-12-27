@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { FiExternalLink, FiGrid, FiHome, FiLayers, FiLogOut, FiMenu, FiSettings, FiShoppingBag, FiUsers, FiX } from "react-icons/fi";
+import { FiExternalLink, FiGrid, FiHome, FiLayers, FiLogOut, FiMenu, FiSettings, FiShoppingBag, FiTrash2, FiUsers, FiX } from "react-icons/fi";
 import { PiClover } from "react-icons/pi";
 import LanguageSwitcher from "../components/UI/LanguageSwitcher";
 import { useAuth } from "./AuthContext";
+import { useSettings } from "../hooks/useSettings";
 
 const NAV = [
   { to: "/admin", key: "dashboard", Icon: FiHome, end: true },
@@ -14,20 +15,28 @@ const NAV = [
   { to: "/admin/lucky", key: "lucky", Icon: PiClover },
   { to: "/admin/settings", key: "settings", Icon: FiSettings },
   { to: "/admin/users", key: "users", Icon: FiUsers },
+  { to: "/admin/trash", key: "trash", Icon: FiTrash2 },
 ];
 
 function Sidebar({ onNavigate }) {
   const { t } = useTranslation("admin");
   const { user, logout } = useAuth();
+  const { logoUrl } = useSettings();
 
   return (
     <div className="flex h-full flex-col bg-brand-900 text-white">
       <div className="flex items-center gap-3 px-5 h-16 border-b border-white/5">
-        <img src="/icon-192.png" alt="" className="h-9 w-9 rounded-xl ring-1 ring-white/15" />
+        <img src={logoUrl} alt="" className="h-9 w-9 rounded-xl ring-1 ring-white/15" />
         <div className="leading-tight">
           <p className="font-display text-sm font-bold tracking-[0.14em]">CAFFECINO</p>
           <p className="text-[11px] text-brand-300">{t("brand")}</p>
         </div>
+      </div>
+
+      <div className="mx-3 mt-3 rounded-xl bg-amber-400/15 px-3.5 py-2.5 text-[12px] leading-snug text-amber-100 ring-1 ring-amber-300/25">
+        Panel test mərhələsindədir. Xəta çıxsa{" "}
+        <a href="tel:+994516530202" className="font-bold text-white whitespace-nowrap">051-653-02-02</a>{" "}
+        nömrəsi ilə əlaqə saxlayın.
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">

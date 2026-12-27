@@ -5,6 +5,7 @@ import { FiArrowRight, FiCheck, FiCopy } from "react-icons/fi";
 import { PiCloverFill } from "react-icons/pi";
 import { getLucky } from "../../api/api";
 import useLocalized, { formatPrice } from "../../hooks/useLocalized";
+import { useSettings } from "../../hooks/useSettings";
 
 // "Şans kofesi": sayta girən müştəriyə gündə bir dəfə təsadüfi təklif göstərilir.
 // Günün nəticəsi localStorage-da saxlanılır ki, yenidən açanda eyni kofe görünsün.
@@ -275,7 +276,10 @@ export default function LuckyCoffee() {
 
   const close = useCallback(() => setOpen(false), []);
   const { pathname } = useLocation();
+  const { loaded, lucky_enabled: luckyEnabled } = useSettings();
 
+  // admin paneldən bağlanıbsa (bugünkü yadda saxlanmış təklif də) göstərilmir
+  if (!loaded || luckyEnabled === "0") return null;
   // oyun zamanı modal və düymə mane olmasın
   if (!data || pathname === "/game") return null;
 

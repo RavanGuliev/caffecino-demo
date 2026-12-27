@@ -7,6 +7,9 @@ import { useFeedback } from "../components/Feedback";
 import ImageField, { emptyImage } from "../components/ImageField";
 import TransFields from "../components/TransFields";
 import { Button, Card, Field, Input, PageHeader, Spinner } from "../components/ui";
+import { useSettings } from "../../hooks/useSettings";
+
+const IMAGE_KEYS = ["hero_image", "logo", "favicon"];
 
 function IconInput({ Icon, error, ...props }) {
   return (
@@ -21,7 +24,9 @@ export default function Settings() {
   const { t } = useTranslation("admin");
   const { toast } = useFeedback();
   const [values, setValues] = useState(null);
-  const [hero, setHero] = useState(emptyImage);
+  const [images, setImages] = useState({ hero_image: emptyImage, logo: emptyImage, favicon: emptyImage });
+  const setImage = (key) => (v) => setImages((s) => ({ ...s, [key]: v }));
+  const { refresh: refreshSite } = useSettings();
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
   const set = (k, v) => setValues((s) => ({ ...s, [k]: v }));
@@ -35,13 +40,19 @@ export default function Settings() {
     setSaving(true);
     setErrors({});
     const payload = { ...values };
-    if (hero.file) payload.hero_image_file = hero.file;
-    else if (hero.url) payload.hero_image = hero.url;
-    else if (hero.remove) payload.hero_image = null;
-    else delete payload.hero_image; // dəyişməyibsə göndərmə
+    for (const key of IMAGE_KEYS) {
+      const img = images[key];
+      if (img.file) {
+        payload[`${key}_file`] = img.file;
+        delete payload[key];
+      } else if (img.url) payload[key] = img.url;
+      else if (img.remove) payload[key] = null;
+      else delete payload[key]; // dəyişməyibsə göndərmə
+    }
     try {
       setValues(await adminApi.settings.save(payload));
-      setHero(emptyImage);
+      setImages({ hero_image: emptyImage, logo: emptyImage, favicon: emptyImage });
+      refreshSite(); // loqo/favikon dərhal hər yerdə yenilənsin
       toast(t("common.saved"));
     } catch (err) {
       setErrors(err.errors || {});
@@ -64,6 +75,31 @@ export default function Settings() {
       />
 
       <div className="grid lg:grid-cols-2 gap-5">
+        <Card className="p-5 lg:col-span-2">
+          <h2 className="font-display font-bold text-brand-950">{t("settings.brand")}</h2>
+          <p className="text-xs text-brand-950/50 mt-1">{t("settings.brand_hint")}</p>
+          <div className="mt-4 grid md:grid-cols-2 gap-6">
+            <ImageField
+              label={t("settings.logo")}
+              current={values.logo}
+              value={images.logo}
+              onChange={setImage("logo")}
+              hint={t("settings.logo_hint")}
+              contain
+              error={err("logo_file") || err("logo")}
+            />
+            <ImageField
+              label={t("settings.favicon")}
+              current={values.favicon}
+              value={images.favicon}
+              onChange={setImage("favicon")}
+              accept="image/png,image/x-icon,image/vnd.microsoft.icon,.ico,image/jpeg,image/webp"
+              hint={t("settings.favicon_hint")}
+              contain
+              error={err("favicon_file") || err("favicon")}
+            />
+          </div>
+        </Card>
         <Card className="p-5 space-y-4">
           <h2 className="font-display font-bold text-brand-950">{t("settings.contact")}</h2>
           <div className="grid sm:grid-cols-2 gap-4">
@@ -98,7 +134,7 @@ export default function Settings() {
 
           <Card className="p-5 space-y-4">
             <h2 className="font-display font-bold text-brand-950">{t("settings.hero")}</h2>
-            <ImageField label={t("settings.hero_image")} current={values.hero_image} value={hero} onChange={setHero} error={err("hero_image_file") || err("hero_image")} />
+            <ImageField label={t("settings.hero_image")} current={values.hero_image} value={images.hero_image} onChange={setImage("hero_image")} error={err("hero_image_file") || err("hero_image")} />
           </Card>
         </div>
 

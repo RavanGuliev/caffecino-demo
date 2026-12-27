@@ -3,11 +3,13 @@ import { IoIosArrowBack } from "react-icons/io";
 import { GoSearch } from "react-icons/go";
 import LanguageSwitcher from "../UI/LanguageSwitcher";
 import FavoritesLink from "../Favorites/FavoritesLink";
+import { useSettings } from "../../hooks/useSettings";
 import GameLink from "../Game/GameLink";
 import useLocalized from "../../hooks/useLocalized";
 
 function MenuHeader({ title, onSearchToggle }) {
   const { t } = useLocalized();
+  const { logoUrl } = useSettings();
   const btn =
     "grid place-items-center h-9 w-9 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/15 text-white transition-colors";
 
@@ -19,7 +21,7 @@ function MenuHeader({ title, onSearchToggle }) {
             <IoIosArrowBack size={20} />
           </Link>
           <Link to="/" className="shrink-0 hidden sm:block">
-            <img src="/icon-192.png" alt="Caffècino" className="h-9 w-9 rounded-xl object-cover ring-1 ring-white/15" />
+            <img src={logoUrl} alt="Caffecino" className="h-9 w-9 rounded-xl object-cover ring-1 ring-white/15" />
           </Link>
           <h1 className="font-display text-base sm:text-lg font-semibold text-white truncate">{title}</h1>
         </div>

@@ -10,6 +10,7 @@ import { EditDelete } from "../components/RowActions";
 import TransFields from "../components/TransFields";
 import { Button, Card, EmptyState, Field, Input, PageHeader, Select, Spinner, StatusPill, Thumb, Toggle } from "../components/ui";
 import useList from "../useList";
+import { useSettings } from "../../hooks/useSettings";
 
 const blank = {
   product_id: "", title_az: "", title_en: "", title_ru: "", message_az: "", message_en: "", message_ru: "",
@@ -156,6 +157,26 @@ export default function Lucky() {
   const { items, setItems, loading, reload } = useList(fetcher);
   const [catalog, setCatalog] = useState({ products: [], sections: [], categories: [] });
   const [editing, setEditing] = useState(null);
+  const { lucky_enabled: luckyEnabled, refresh: refreshSettings } = useSettings();
+  const [enabled, setEnabled] = useState(true);
+  const [savingEnabled, setSavingEnabled] = useState(false);
+
+  useEffect(() => setEnabled(luckyEnabled !== "0"), [luckyEnabled]);
+
+  const toggleFeature = async (on) => {
+    setEnabled(on);
+    setSavingEnabled(true);
+    try {
+      await adminApi.settings.save({ lucky_enabled: on ? "1" : "0" });
+      refreshSettings();
+      toast(t("common.saved"));
+    } catch (e) {
+      setEnabled(!on);
+      toast(e.message, "error");
+    } finally {
+      setSavingEnabled(false);
+    }
+  };
 
   useEffect(() => {
     Promise.all([adminApi.products.list(), adminApi.sections.list(), adminApi.categories.list()])
@@ -201,6 +222,14 @@ export default function Lucky() {
           </>
         }
       />
+
+      <Card className={`mb-5 flex flex-wrap items-center justify-between gap-3 p-4 ${enabled ? "" : "bg-red-50 ring-1 ring-red-200"}`}>
+        <div className="min-w-0">
+          <p className="font-semibold text-brand-950">{t("lucky.feature")}</p>
+          <p className="text-xs text-brand-950/50">{enabled ? t("lucky.feature_on") : t("lucky.feature_off")}</p>
+        </div>
+        <Toggle checked={enabled} onChange={toggleFeature} disabled={savingEnabled} label={enabled ? t("common.active") : t("common.hidden")} />
+      </Card>
 
       {loading ? (
         <div className="py-20 grid place-items-center text-brand-700"><Spinner /></div>

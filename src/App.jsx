@@ -22,8 +22,7 @@ function SiteLayout() {
   const isMenuPage = pathname.startsWith("/menu");
 
   return (
-    <SettingsProvider>
-      <FavoritesProvider>
+    <FavoritesProvider>
         {!isMenuPage && <Header />}
         <Routes>
           <Route path="/" element={<Main />} />
@@ -36,8 +35,7 @@ function SiteLayout() {
         <Footer />
         <LuckyCoffee />
         <SaveChoiceBanner />
-      </FavoritesProvider>
-    </SettingsProvider>
+    </FavoritesProvider>
   );
 }
 
@@ -52,7 +50,7 @@ function ScrollTop() {
 function Splash() {
   return (
     <div className="min-h-screen grid place-items-center bg-brand-900">
-      <img src="/icon-192.png" alt="Caffècino" className="h-20 w-20 rounded-2xl animate-pulse" />
+      <img src="/icon-192.png" alt="Caffecino" className="h-20 w-20 rounded-2xl animate-pulse" />
     </div>
   );
 }
@@ -61,12 +59,14 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollTop />
-      <Suspense fallback={<Splash />}>
-        <Routes>
-          <Route path="/admin/*" element={<AdminApp />} />
-          <Route path="/*" element={<SiteLayout />} />
-        </Routes>
-      </Suspense>
+      <SettingsProvider>
+        <Suspense fallback={<Splash />}>
+          <Routes>
+            <Route path="/admin/*" element={<AdminApp />} />
+            <Route path="/*" element={<SiteLayout />} />
+          </Routes>
+        </Suspense>
+      </SettingsProvider>
     </BrowserRouter>
   );
 }

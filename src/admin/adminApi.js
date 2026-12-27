@@ -1,6 +1,7 @@
 import { i18n } from "../services/i18next";
+import { API_URL } from "../api/api";
 
-export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
+export { API_URL };
 const TOKEN_KEY = "admin_token";
 
 export const getToken = () => {
@@ -92,6 +93,12 @@ export const adminApi = {
     create: (d) => request("POST", "/users", d),
     update: (id, d) => request("PUT", `/users/${id}`, d),
     remove: (id) => request("DELETE", `/users/${id}`),
+  },
+  trash: {
+    list: () => request("GET", "/trash"),
+    restore: (type, id) => request("POST", `/trash/${type}/${id}/restore`),
+    destroy: (type, id) => request("DELETE", `/trash/${type}/${id}`),
+    empty: () => request("DELETE", "/trash"),
   },
   settings: {
     get: () => request("GET", "/settings"),

@@ -1,7 +1,7 @@
 {
-  "name": "Caffècino — The Art of Coffee",
-  "short_name": "Caffècino",
-  "description": "Caffècino elektron menyusu",
+  "name": "Caffecino",
+  "short_name": "Caffecino",
+  "description": "Caffecino elektron menyusu",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f7f5ee",
