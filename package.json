@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "vision": "php -S 127.0.0.1:8001 -t vision",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"

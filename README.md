@@ -18,6 +18,7 @@ Backend işləmirsə, demo data ilə göstərmək üçün `.env`-də `VITE_USE_M
 | `/menu/:id` | Kateqoriya menyusu, axtarış |
 | `/favorites` | Bəyəndiklərim |
 | `/game` | "Dənləri tut!" mini oyunu |
+| `/vision` | Vision board (arzu lövhəsi): səhifə `src/components/Vision`, server hissəsi `vision/` (PHP) |
 | `/admin` | Admin panel (giriş: backend `.env` → `ADMIN_EMAIL` / `ADMIN_PASSWORD`) |
 | `/?lucky=1` | "Şans kofesi" modalını yenidən göstərir (demo üçün) |
 
@@ -49,6 +50,7 @@ public/locales/{az,en,ru}/   tərcümələr (landing.json — sayt, admin.json �
 | Nə | Harada | Müddət |
 |---|---|---|
 | Cookie razılığı | cookie `caffecino_consent` | 1 il |
+| Vision board açarı | cookie `caffecino_board` (lövhələr serverdə saxlanır) | 1 il, hər girişdə uzanır |
 | Bəyənmələr | cookie `caffecino_likes` (yalnız razılıq verilibsə) | 1 il (Safari: 7 gün) |
 | Dil seçimi | localStorage `lang` | — |
 | Günün şans kofesi | localStorage `lucky_coffee` | həmin gün |
@@ -63,3 +65,14 @@ npm run build     # dist/ qovluğu
 
 `dist/` statik hostinqə yüklənir. SPA olduğu üçün bütün yollar `index.html`-ə yönləndirilməlidir:
 Vercel üçün `vercel.json`, Apache üçün `htaccess` faylı hazırdır (serverdə adını `.htaccess` edin).
+
+## Vision board (`vision/`)
+
+Lokalda `npm run dev` ilə yanaşı ikinci terminalda `npm run vision` işlədin (PHP 8.1+: pdo_sqlite, curl, gd, mbstring).
+Sonra `http://localhost:5555/vision` açılır.
+
+- `npm run build` PHP hissəsini `dist/vision-app/` qovluğuna kopyalayır. Hostinqdə PHP olmalıdır, `data` və `uploads` qovluqlarına yazma icazəsi verin.
+- `config.local.php` (Google axtarış açarı), `data/board.sqlite` və `uploads/` git-ə və `dist`-ə düşmür. Serverə ilk dəfə əl ilə köçürülür.
+- Yeniləyəndə serverdəki `vision-app/data` və `vision-app/uploads` qovluqlarını silməyin: lövhələr oradadır.
+- Vercel PHP işlətmir, orada lövhə açılmayacaq.
+- Lövhələr şəxsidir: hər kəs yalnız öz lövhələrini görür. Sahiblik `caffecino_board` cookie-si ilə tanınır; cookie silinsə və ya başqa cihazdan girilsə, həmin lövhələr görünmür.

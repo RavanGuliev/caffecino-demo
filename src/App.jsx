@@ -15,6 +15,7 @@ import { FavoritesProvider } from "./hooks/useFavorites";
 // Admin panel ayrıca chunk kimi yüklənir — sayt ziyarətçiləri onu yükləmir
 const AdminApp = lazy(() => import("./admin/AdminApp"));
 const Game = lazy(() => import("./components/Game/Game"));
+const Vision = lazy(() => import("./components/Vision/Vision"));
 
 function SiteLayout() {
   const { pathname } = useLocation();
@@ -29,6 +30,7 @@ function SiteLayout() {
           <Route path="/menu/:categoryId" element={<Menu />} />
           <Route path="/favorites" element={<Favorites />} />
           <Route path="/game" element={<Game />} />
+          <Route path="/vision" element={<Vision />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />

@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Vision board: açar və istifadəçi məlumatları
+vision/config.local.php
+vision/data/*
+!vision/data/.htaccess
+vision/uploads/*
+!vision/uploads/.htaccess
